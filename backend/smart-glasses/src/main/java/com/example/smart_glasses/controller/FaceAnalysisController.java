@@ -41,10 +41,6 @@ public class FaceAnalysisController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAnalysis(@PathVariable Integer id) {
-        if (faceAnalysisService.getById(id).isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
         faceAnalysisService.delete(id);
         return ResponseEntity.noContent().build();
     }

@@ -33,10 +33,6 @@ public class ShapeFrameMatchController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMatch(@PathVariable Integer id) {
-        if (!shapeFrameMatchService.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-
         shapeFrameMatchService.deleteMatch(id);
         return ResponseEntity.noContent().build();
     }

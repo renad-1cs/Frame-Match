@@ -27,11 +27,7 @@ public class GlassesFrameController {
 
     @GetMapping("/{id}")
     public ResponseEntity<GlassesFrame> getFrameById(@PathVariable Integer id) {
-        try {
-            return ResponseEntity.ok(glassesFrameService.getFrameById(id));
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.ok(glassesFrameService.getFrameById(id));
     }
 
     @PostMapping
@@ -41,12 +37,7 @@ public class GlassesFrameController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteFrame(@PathVariable Integer id) {
-        try {
-            glassesFrameService.getFrameById(id);
-            glassesFrameService.deleteFrame(id);
-            return ResponseEntity.noContent().build();
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+        glassesFrameService.deleteFrame(id);
+        return ResponseEntity.noContent().build();
     }
 }

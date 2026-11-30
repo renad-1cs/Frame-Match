@@ -1,5 +1,6 @@
 package com.example.smart_glasses.service;
 
+import com.example.smart_glasses.ResourceNotFoundException;
 import com.example.smart_glasses.entity.GlassesFrame;
 import com.example.smart_glasses.entity.ShapeFrameMatch;
 import com.example.smart_glasses.repository.GlassesFrameRepository;
@@ -36,11 +37,14 @@ public class ShapeFrameMatchService {
     }
 
     public void deleteMatch(Integer id) {
+        if (!shapeFrameMatchRepository.existsById(id)) {
+            throw new ResourceNotFoundException(
+                    "Match not found with id: " + id);
+        }
+
         shapeFrameMatchRepository.deleteById(id);
     }
-    public boolean existsById(Integer id) {
-        return shapeFrameMatchRepository.existsById(id);
-    }
+
     
     public List<GlassesFrame> getFramesByFaceShapeId(Integer faceShapeId) {
 

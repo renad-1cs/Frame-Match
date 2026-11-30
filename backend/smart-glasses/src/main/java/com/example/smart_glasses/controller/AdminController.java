@@ -2,6 +2,7 @@ package com.example.smart_glasses.controller;
 
 import com.example.smart_glasses.entity.Admin;
 import com.example.smart_glasses.service.AdminService;
+
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -52,10 +53,6 @@ public class AdminController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAdmin(@PathVariable Integer id) {
-
-        if (adminService.getAdminById(id).isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
 
         adminService.deleteAdmin(id);
 

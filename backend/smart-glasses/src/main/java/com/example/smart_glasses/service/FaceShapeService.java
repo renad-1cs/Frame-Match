@@ -1,12 +1,12 @@
 package com.example.smart_glasses.service;
 
+import com.example.smart_glasses.ResourceNotFoundException;
 import com.example.smart_glasses.entity.FaceShape;
 import com.example.smart_glasses.repository.FaceShapeRepository;
 
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class FaceShapeService {
@@ -21,8 +21,10 @@ public class FaceShapeService {
         return faceShapeRepository.findAll();
     }
 
-    public Optional<FaceShape> getFaceShapeById(Integer id) {
-        return faceShapeRepository.findById(id);
+    public FaceShape getFaceShapeById(Integer id) {
+        return faceShapeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Face shape not found with id: " + id));
     }
 
     public FaceShape saveFaceShape(FaceShape faceShape) {
@@ -30,6 +32,11 @@ public class FaceShapeService {
     }
 
     public void deleteFaceShape(Integer id) {
+        if (!faceShapeRepository.existsById(id)) {
+            throw new ResourceNotFoundException(
+                    "Face shape not found with id: " + id);
+        }
+
         faceShapeRepository.deleteById(id);
     }
 }

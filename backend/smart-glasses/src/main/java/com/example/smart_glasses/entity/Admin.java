@@ -1,16 +1,11 @@
 package com.example.smart_glasses.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "ADMIN")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class Admin {
 
     @Id
@@ -23,14 +18,30 @@ public class Admin {
     private String username;
 
     @NotBlank(message = "Password cannot be blank")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 
     @Column(name = "role", length = 30)
     private String role = "ADMIN";
 
+    public Admin() {
+    }
+
     public Integer getAdminId() {
         return adminId;
+    }
+
+    public void setAdminId(Integer adminId) {
+        this.adminId = adminId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getPasswordHash() {
@@ -41,11 +52,11 @@ public class Admin {
         this.passwordHash = passwordHash;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
     public String getRole() {
         return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

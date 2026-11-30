@@ -1,5 +1,6 @@
 package com.example.smart_glasses.service;
 
+import com.example.smart_glasses.ResourceNotFoundException;
 import com.example.smart_glasses.entity.GlassesFrame;
 import com.example.smart_glasses.repository.GlassesFrameRepository;
 
@@ -22,7 +23,7 @@ public class GlassesFrameService {
 
     public GlassesFrame getFrameById(Integer id) {
         return glassesFrameRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Glasses frame not found with id: " + id));
     }
 
@@ -31,6 +32,11 @@ public class GlassesFrameService {
     }
 
     public void deleteFrame(Integer id) {
+        if (!glassesFrameRepository.existsById(id)) {
+            throw new ResourceNotFoundException(
+                    "Glasses frame not found with id: " + id);
+        }
+
         glassesFrameRepository.deleteById(id);
     }
 }

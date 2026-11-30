@@ -27,9 +27,7 @@ public class FaceShapeController {
 
     @GetMapping("/{id}")
     public ResponseEntity<FaceShape> getFaceShapeById(@PathVariable Integer id) {
-        return faceShapeService.getFaceShapeById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(faceShapeService.getFaceShapeById(id));
     }
 
     @PostMapping
@@ -39,10 +37,6 @@ public class FaceShapeController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteFaceShape(@PathVariable Integer id) {
-        if (faceShapeService.getFaceShapeById(id).isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
         faceShapeService.deleteFaceShape(id);
         return ResponseEntity.noContent().build();
     }

@@ -1,5 +1,7 @@
 package com.example.smart_glasses.service;
 
+import com.example.smart_glasses.ResourceNotFoundException;
+import com.example.smart_glasses.DuplicateResourceException;
 import com.example.smart_glasses.entity.Admin;
 import com.example.smart_glasses.repository.AdminRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,7 +16,10 @@ public class AdminService {
     private final AdminRepository adminRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AdminService(AdminRepository adminRepository, PasswordEncoder passwordEncoder) {
+    public AdminService(
+            AdminRepository adminRepository,
+            PasswordEncoder passwordEncoder) {
+
         this.adminRepository = adminRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -32,11 +37,28 @@ public class AdminService {
     }
 
     public Admin saveAdmin(Admin admin) {
-        admin.setPasswordHash(passwordEncoder.encode(admin.getPasswordHash()));
+
+        if (adminRepository.existsByUsername(admin.getUsername())) {
+            throw new DuplicateResourceException("Username is already in use.");
+        }
+
+        // Encode the password once before saving it.
+        admin.setPasswordHash(
+                passwordEncoder.encode(admin.getPasswordHash()));
+
+        // The client cannot choose the admin role.
+        admin.setRole("ADMIN");
+
         return adminRepository.save(admin);
     }
 
     public void deleteAdmin(Integer id) {
+
+        if (!adminRepository.existsById(id)) {
+            throw new ResourceNotFoundException(
+                    "Admin not found with id: " + id);
+        }
+
         adminRepository.deleteById(id);
     }
 }
