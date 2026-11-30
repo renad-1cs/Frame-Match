@@ -57,6 +57,7 @@ let hasValidAnalysis = false;
 
 let faceShapesFromAPI = [];
 let framesFromAPI = [];
+let matchesFromAPI = [];
 
 // The live video is analyzed locally in the browser.
 // This code does not capture, save, or upload face photos.
@@ -107,19 +108,15 @@ let selectedGlasses = glasses["cat-eye"];
 // ------------------------------------------------------------
 const recommendations = {
     Oval: {
-        best: "cat-eye",
         description: "Your face has balanced proportions with gently rounded contours. Geometric, rectangular, and classic frames can complement your features."
     },
     Round: {
-        best: "square",
         description: "Your face has soft, rounded contours. Angular and lifted frames can add definition and balance."
     },
     Square: {
-        best: "round",
         description: "Your face has a defined jawline and balanced width. Rounded and oval frames can soften angular features."
     },
     Heart: {
-        best: "oval",
         description: "Your face is wider around the forehead and gently narrows toward the chin. Oval and rounded frames can create a balanced look."
     }
 };
@@ -129,20 +126,28 @@ const recommendations = {
 // ------------------------------------------------------------
 async function loadBackendData() {
     try {
-        const [facesResponse, framesResponse] = await Promise.all([
-            fetch(`${API_URL}/faceshapes`),
-            fetch(`${API_URL}/frames`)
-        ]);
+        const [facesResponse, framesResponse, matchesResponse] =
+            await Promise.all([
+                fetch(`${API_URL}/faceshapes`),
+                fetch(`${API_URL}/frames`),
+                fetch(`${API_URL}/matches`)
+            ]);
 
-        if (!facesResponse.ok || !framesResponse.ok) {
+        if (
+            !facesResponse.ok ||
+            !framesResponse.ok ||
+            !matchesResponse.ok
+        ) {
             throw new Error("Unable to load backend data.");
         }
 
         faceShapesFromAPI = await facesResponse.json();
         framesFromAPI = await framesResponse.json();
+        matchesFromAPI = await matchesResponse.json();
 
         console.log("Face shapes loaded:", faceShapesFromAPI);
         console.log("Glasses frames loaded:", framesFromAPI);
+        console.log("Shape-frame matches loaded:", matchesFromAPI);
 
     } catch (error) {
         console.error("Backend connection error:", error);
@@ -295,25 +300,50 @@ async function showRecommendations(shape) {
         return;
     }
 
-    const result = recommendations[shape];
-
     try {
-        const response = await fetch(
-            `${API_URL}/face-analysis/recommend/${shapeId}`
-        );
+        // Make sure match data is available
+        if (matchesFromAPI.length === 0) {
+            const matchesResponse = await fetch(`${API_URL}/matches`);
 
-        if (!response.ok) {
-            throw new Error("Unable to load recommendations.");
+            if (!matchesResponse.ok) {
+                throw new Error("Unable to load match data.");
+            }
+
+            matchesFromAPI = await matchesResponse.json();
         }
 
-        const recommendedFrames = await response.json();
-
-        const recommendedIds = recommendedFrames.map(
-            frame => frame.frameId
+        // Get matches for the detected face shape
+        const shapeMatches = matchesFromAPI.filter(
+            match => Number(match.shapeId) === Number(shapeId)
         );
 
-        const bestGlass = glasses[result.best];
-        const bestFrameId = bestGlass.frameId;
+        if (shapeMatches.length === 0) {
+            throw new Error("No matching frames found for this face shape.");
+        }
+
+        // Sort by suitability score from highest to lowest
+        const sortedMatches = [...shapeMatches].sort(
+            (a, b) => Number(b.suitabilityScore) - Number(a.suitabilityScore)
+        );
+
+        // Find the frame with the highest suitability score
+        const bestMatch = sortedMatches[0];
+
+        // Find the corresponding glasses in the frontend
+        const bestGlassEntry = Object.entries(glasses).find(
+            ([glassId, glass]) =>
+                Number(glass.frameId) === Number(bestMatch.frameId)
+        );
+
+        const bestGlassId = bestGlassEntry
+            ? bestGlassEntry[0]
+            : null;
+
+        const recommendedIds = sortedMatches.map(
+            match => Number(match.frameId)
+        );
+
+        const result = recommendations[shape];
 
         recommendationIntro.textContent =
             `Your face shape is ${shape}. ${result.description}`;
@@ -326,8 +356,10 @@ async function showRecommendations(shape) {
 
             const label = card.querySelector(".recommendation-label");
 
-            const isBest = glassId === result.best;
-            const isSuitable = recommendedIds.includes(glass.frameId);
+            const isBest = glassId === bestGlassId;
+            const isSuitable = recommendedIds.includes(
+                Number(glass.frameId)
+            );
 
             label.textContent = isBest
                 ? "★ Best Match"
