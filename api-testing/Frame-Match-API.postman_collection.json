@@ -1,61 +1,21 @@
 {
   "info": {
     "_postman_id": "43e31859-1dad-4f98-8a38-58f87eb57732",
-    "name": "My Collection",
-    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "name": "Frame Match API",
+    "description": "API requests for the Frame Match project.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "60449866",
-    "_collection_link": "https://go.postman.co/collection/60449866-43e31859-1dad-4f98-8a38-58f87eb57732?source=collection_link"
+    "_exporter_id": "60449866"
   },
   "item": [
-    {
-      "name": "Get data",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "postman-echo.com/get",
-          "host": [
-            "postman-echo",
-            "com"
-          ],
-          "path": [
-            "get"
-          ]
-        },
-        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
-      },
-      "response": []
-    },
     {
       "name": "Get All Face Shapes",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/faceshapes",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "faceshapes"
-          ]
+          "raw": "{{base_url}}/faceshapes",
+          "host": ["{{base_url}}"],
+          "path": ["faceshapes"]
         }
       },
       "response": []
@@ -66,16 +26,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/matches",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "matches"
-          ]
+          "raw": "{{base_url}}/matches",
+          "host": ["{{base_url}}"],
+          "path": ["matches"]
         }
       },
       "response": []
@@ -86,18 +39,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/face-analysis/recommend/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "face-analysis",
-            "recommend",
-            "1"
-          ]
+          "raw": "{{base_url}}/face-analysis/recommend/1",
+          "host": ["{{base_url}}"],
+          "path": ["face-analysis", "recommend", "1"]
         }
       },
       "response": []
@@ -108,18 +52,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/face-analysis/recommend/2",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "face-analysis",
-            "recommend",
-            "2"
-          ]
+          "raw": "{{base_url}}/face-analysis/recommend/2",
+          "host": ["{{base_url}}"],
+          "path": ["face-analysis", "recommend", "2"]
         }
       },
       "response": []
@@ -130,18 +65,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/face-analysis/recommend/3",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "face-analysis",
-            "recommend",
-            "3"
-          ]
+          "raw": "{{base_url}}/face-analysis/recommend/3",
+          "host": ["{{base_url}}"],
+          "path": ["face-analysis", "recommend", "3"]
         }
       },
       "response": []
@@ -152,18 +78,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/face-analysis/recommend/4",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "face-analysis",
-            "recommend",
-            "4"
-          ]
+          "raw": "{{base_url}}/face-analysis/recommend/4",
+          "host": ["{{base_url}}"],
+          "path": ["face-analysis", "recommend", "4"]
         }
       },
       "response": []
@@ -176,12 +93,12 @@
           "basic": [
             {
               "key": "username",
-              "value": "admin_elaf",
+              "value": "{{admin_username}}",
               "type": "string"
             },
             {
               "key": "password",
-              "value": "El#af@090",
+              "value": "{{admin_password}}",
               "type": "string"
             }
           ]
@@ -189,17 +106,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/admins/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "admins",
-            "1"
-          ]
+          "raw": "{{base_url}}/admins/1",
+          "host": ["{{base_url}}"],
+          "path": ["admins", "1"]
         }
       },
       "response": []
@@ -212,21 +121,26 @@
           "basic": [
             {
               "key": "username",
-              "value": "admin_elaf",
+              "value": "{{admin_username}}",
               "type": "string"
             },
             {
               "key": "password",
-              "value": "El#af@090",
+              "value": "{{admin_password}}",
               "type": "string"
             }
           ]
         },
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"username\": \"test_admin\",\r\n    \"passwordHash\": \"Test123@\",\r\n    \"role\": \"ADMIN\"\r\n}",
+          "raw": "{\n    \"username\": \"test_admin\",\n    \"passwordHash\": \"{{new_admin_password}}\",\n    \"role\": \"ADMIN\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -234,16 +148,9 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8082/api/admins",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "admins"
-          ]
+          "raw": "{{base_url}}/admins",
+          "host": ["{{base_url}}"],
+          "path": ["admins"]
         }
       },
       "response": []
@@ -256,12 +163,12 @@
           "basic": [
             {
               "key": "username",
-              "value": "admin_elaf",
+              "value": "{{admin_username}}",
               "type": "string"
             },
             {
               "key": "password",
-              "value": "El#af@090",
+              "value": "{{admin_password}}",
               "type": "string"
             }
           ]
@@ -269,37 +176,22 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/admins/2",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "admins",
-            "2"
-          ]
+          "raw": "{{base_url}}/admins/2",
+          "host": ["{{base_url}}"],
+          "path": ["admins", "2"]
         }
       },
       "response": []
     },
     {
-      "name": "get all glasses frames",
+      "name": "Get All Glasses Frames",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8082/api/frames",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8082",
-          "path": [
-            "api",
-            "frames"
-          ]
+          "raw": "{{base_url}}/frames",
+          "host": ["{{base_url}}"],
+          "path": ["frames"]
         }
       },
       "response": []
