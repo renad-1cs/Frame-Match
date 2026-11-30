@@ -1,10 +1,14 @@
 package com.example.smart_glasses.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.DecimalMax;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -20,6 +24,7 @@ public class FaceAnalysis {
     @Column(name = "analysis_id")
     private Integer analysisId;
 
+    @JsonProperty("sessionsId")
     @NotBlank(message = "Sessions ID must not be blank")
     @Column(name = "sessions_id", nullable = false, length = 100)
     private String sessionsId;
@@ -30,6 +35,8 @@ public class FaceAnalysis {
     @Column(name = "scan_date")
     private LocalDateTime scanDate;
 
+    @DecimalMin(value = "0.0", message = "Confidence score must be at least 0")
+    @DecimalMax(value = "100.0", message = "Confidence score must be at most 100")
     @Column(name = "confidence_score", precision = 5, scale = 2)
     private BigDecimal confidenceScore;
 }

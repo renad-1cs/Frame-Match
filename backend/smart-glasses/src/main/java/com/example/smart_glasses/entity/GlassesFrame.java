@@ -1,13 +1,14 @@
 package com.example.smart_glasses.entity;
 
 import jakarta.persistence.*;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.DecimalMin;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
-
 @Entity
 @Table(name = "GLASSES_FRAMES")
 @Data
@@ -18,67 +19,51 @@ public class GlassesFrame {
     public Integer getFrameId() {
 		return frameId;
 	}
-
 	public void setFrameId(Integer frameId) {
 		this.frameId = frameId;
 	}
-
 	public String getFrameName() {
 		return frameName;
 	}
-
 	public void setFrameName(String frameName) {
 		this.frameName = frameName;
 	}
-
 	public String getBrand() {
 		return brand;
 	}
-
 	public void setBrand(String brand) {
 		this.brand = brand;
 	}
-
 	public String getFrameStyle() {
 		return frameStyle;
 	}
-
 	public void setFrameStyle(String frameStyle) {
 		this.frameStyle = frameStyle;
 	}
-
 	public String getColor() {
 		return color;
 	}
-
 	public void setColor(String color) {
 		this.color = color;
 	}
-
 	public BigDecimal getPrice() {
 		return price;
 	}
-
 	public void setPrice(BigDecimal price) {
 		this.price = price;
 	}
-
 	public String getModel3dUrl() {
 		return model3dUrl;
 	}
-
 	public void setModel3dUrl(String model3dUrl) {
 		this.model3dUrl = model3dUrl;
 	}
-
 	public Integer getManagedByAdminId() {
 		return managedByAdminId;
 	}
-
 	public void setManagedByAdminId(Integer managedByAdminId) {
 		this.managedByAdminId = managedByAdminId;
 	}
-
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "frame_id")
@@ -98,6 +83,7 @@ public class GlassesFrame {
     private String color;
 
     @NotNull(message = "Price is required")
+    @DecimalMin(value = "0.0", message = "Price cannot be negative")
     @Column(name = "price", nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
