@@ -864,3 +864,32 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+/* Fix selected glasses preview */
+.large-product-image {
+    width: 100%;
+    height: 140px;
+    max-width: 280px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.large-product-image img {
+    display: block;
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    position: static;
+}
+
+.selected-frame-preview .result-kicker {
+    display: block;
+    margin: 0 0 10px;
+    position: relative;
+}
+
+.selected-frame-preview h2 {
+    margin: 0 0 8px;
+}

@@ -301,7 +301,6 @@ async function showRecommendations(shape) {
     }
 
     try {
-        // Make sure match data is available
         if (matchesFromAPI.length === 0) {
             const matchesResponse = await fetch(`${API_URL}/matches`);
 
@@ -312,7 +311,6 @@ async function showRecommendations(shape) {
             matchesFromAPI = await matchesResponse.json();
         }
 
-        // Get matches for the detected face shape
         const shapeMatches = matchesFromAPI.filter(
             match => Number(match.shapeId) === Number(shapeId)
         );
@@ -321,15 +319,12 @@ async function showRecommendations(shape) {
             throw new Error("No matching frames found for this face shape.");
         }
 
-        // Sort by suitability score from highest to lowest
         const sortedMatches = [...shapeMatches].sort(
             (a, b) => Number(b.suitabilityScore) - Number(a.suitabilityScore)
         );
 
-        // Find the frame with the highest suitability score
         const bestMatch = sortedMatches[0];
 
-        // Find the corresponding glasses in the frontend
         const bestGlassEntry = Object.entries(glasses).find(
             ([glassId, glass]) =>
                 Number(glass.frameId) === Number(bestMatch.frameId)
@@ -698,6 +693,13 @@ async function startCamera() {
         camera.srcObject = cameraStream;
 
         await camera.play();
+
+        // Adjust the camera container to match the actual video dimensions.
+        // This helps align the video with the canvas overlay.
+        const cameraContainer = document.querySelector(".camera-container");
+
+        cameraContainer.style.aspectRatio =
+            `${camera.videoWidth} / ${camera.videoHeight}`;
 
         if (!isCameraPreviewVisible()) {
             stopCamera();
