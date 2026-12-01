@@ -1,5 +1,6 @@
 package com.example.smart_glasses;
 
+import com.example.smart_glasses.entity.FaceAnalysis;
 import com.example.smart_glasses.entity.GlassesFrame;
 import com.example.smart_glasses.entity.ShapeFrameMatch;
 import com.example.smart_glasses.repository.FaceAnalysisRepository;
@@ -15,10 +16,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class FaceAnalysisServiceTest {
@@ -54,5 +53,20 @@ class FaceAnalysisServiceTest {
 
         assertEquals(1, frames.size());
         assertSame(frame, frames.get(0));
+    }
+
+    @Test
+    void saveShouldSetScanDateWhenMissing() {
+
+        FaceAnalysis analysis = new FaceAnalysis();
+        analysis.setSessionsId("test-session");
+
+        when(faceAnalysisRepository.save(any(FaceAnalysis.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        FaceAnalysis saved = faceAnalysisService.save(analysis);
+
+        assertNotNull(saved.getScanDate());
+        verify(faceAnalysisRepository).save(analysis);
     }
 }
